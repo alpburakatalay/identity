@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>ALPHATECH ID System</title>
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+}
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.add { background: #22c55e; }
+.reset { background: #ef4444; }
+ul {
+    text-align: left;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🪪 ALPHATECH ID SYSTEM</h1>
+    <p>Otomatik ID üretici</p>
+
+    <button class="add" onclick="addEmployee()">+ Çalışan Ekle</button>
+    <button class="reset" onclick="resetSystem()">Sistemi Sıfırla</button>
+
+    <h3>Çalışan Listesi</h3>
+    <ul id="list"></ul>
+</div>
+
+<script>
+let currentID = localStorage.getItem("alphatech_id") || 100000;
+let employees = JSON.parse(localStorage.getItem("employees")) || [];
+
+function render() {
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+    employees.forEach(emp => {
+        let li = document.createElement("li");
+        li.textContent = "ID: " + emp.id;
+        list.appendChild(li);
+    });
+}
+
+function addEmployee() {
+    let newEmployee = {
+        id: currentID
+    };
+
+    employees.push(newEmployee);
+    currentID++;
+
+    localStorage.setItem("employees", JSON.stringify(employees));
+    localStorage.setItem("alphatech_id", currentID);
+
+    render();
+}
+
+function resetSystem() {
+    if(confirm("Sistem sıfırlansın mı?")) {
+        localStorage.clear();
+        currentID = 100000;
+        employees = [];
+        render();
+    }
+}
+
+render();
+</script>
+
+</body>
+</html>
